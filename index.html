@@ -7,78 +7,79 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="container">
-        <header class="hero">
-            <img class="avatar" src="images/avatar.png" alt="CuiKeCui 头像">
 
-            <h1 class="title">CuiKeCui</h1>
+    <!-- 侧边导航点（可选） -->
+    <nav class="page-dots" aria-label="页面导航">
+        <a href="#page-hero" class="dot" aria-label="首屏"></a>
+        <a href="#page-video" class="dot" aria-label="视频"></a>
+        <a href="#page-gallery" class="dot" aria-label="图片"></a>
+        <a href="#page-nav" class="dot" aria-label="导航"></a>
+    </nav>
 
-            <a class="link-button"
-               href="https://space.bilibili.com/524009767"
-               target="_blank"
-               rel="noopener noreferrer">
-                bilibili: @脆可脆非常脆
-            </a>
+    <!-- 滚动容器 -->
+    <main class="scroll-container">
 
-            <p class="notice">
-                进入施工现场<br>
-                必须佩戴安全帽
-            </p>
-        </header>
-
-        <section class="video-card" aria-labelledby="video-title">
-            <h2 class="card-title" id="video-title">神意</h2>
-
-            <div class="video-frame">
-                <iframe
-                    src="https://player.bilibili.com/player.html?isOutside=true&aid=943683198&bvid=BV1hW4y1e7Kx&cid=851080800&p=1"
-                    title="神意 Bilibili 视频"
-                    scrolling="no"
-                    allowfullscreen>
-                </iframe>
+        <!-- 第 1 屏：首屏 -->
+        <section class="page" id="page-hero">
+            <div class="page-inner hero">
+                <img class="avatar" src="images/avatar.png" alt="CuiKeCui 头像">
+                <h1 class="title">CuiKeCui</h1>
+                <a class="link-button"
+                   href="https://space.bilibili.com/524009767"
+                   target="_blank" rel="noopener noreferrer">
+                    bilibili: @脆可脆非常脆
+                </a>
+                <p class="notice">
+                    进入施工现场<br>必须佩戴安全帽
+                </p>
             </div>
         </section>
 
-        <section class="gallery" aria-label="图片收藏">
-            <figure class="photo-card">
-                <figcaption class="card-title">1927 年索尔维会议</figcaption>
-                <img
-                    src="images/Solvay_conference_1927.jpg"
-                    alt="1927 年第五届索尔维会议参会者合影"
-                    loading="lazy">
-            </figure>
-
-            <figure class="photo-card">
-                <figcaption class="card-title">《雅典学院》</figcaption>
-                <img
-                    src="images/_The_School_of_Athens__by_Raffaello_Sanzio_da_Urbino.jpg"
-                    alt="拉斐尔《雅典学院》"
-                    loading="lazy">
-            </figure>
+        <!-- 第 2 屏：视频 -->
+        <section class="page" id="page-video">
+            <div class="page-inner">
+                <section class="video-card" aria-labelledby="video-title">
+                    <h2 class="card-title" id="video-title">神意</h2>
+                    <div class="video-frame">
+                        <iframe
+                            src="https://player.bilibili.com/player.html?isOutside=true&aid=943683198&bvid=BV1hW4y1e7Kx&cid=851080800&p=1"
+                            title="神意 Bilibili 视频"
+                            scrolling="no" allowfullscreen>
+                        </iframe>
+                    </div>
+                </section>
+            </div>
         </section>
 
-        <nav class="site-nav" aria-label="常用网站导航">
-            <a class="nav-link"
-               href="https://www.bilibili.com"
-               target="_blank"
-               rel="noopener noreferrer">
-                Bilibili
-            </a>
+        <!-- 第 3 屏：双图 -->
+        <section class="page" id="page-gallery">
+            <div class="page-inner">
+                <div class="gallery">
+                    <figure class="photo-card">
+                        <figcaption class="card-title">1927 年索尔维会议</figcaption>
+                        <img src="images/Solvay_conference_1927.jpg"
+                             alt="1927 年第五届索尔维会议参会者合影" loading="lazy">
+                    </figure>
+                    <figure class="photo-card">
+                        <figcaption class="card-title">《雅典学院》</figcaption>
+                        <img src="images/_The_School_of_Athens__by_Raffaello_Sanzio_da_Urbino.jpg"
+                             alt="拉斐尔《雅典学院》" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+        </section>
 
-            <a class="nav-link"
-               href="https://www.wikipedia.org"
-               target="_blank"
-               rel="noopener noreferrer">
-                Wikipedia
-            </a>
+        <!-- 第 4 屏：底部导航 -->
+        <section class="page" id="page-nav">
+            <div class="page-inner">
+                <nav class="site-nav" aria-label="常用网站导航">
+                    <a class="nav-link" href="https://www.bilibili.com" target="_blank" rel="noopener noreferrer">Bilibili</a>
+                    <a class="nav-link" href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+                    <a class="nav-link" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </nav>
+            </div>
+        </section>
 
-            <a class="nav-link"
-               href="https://github.com"
-               target="_blank"
-               rel="noopener noreferrer">
-                GitHub
-            </a>
-        </nav>
     </main>
 </body>
 </html>

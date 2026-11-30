@@ -1,12 +1,9 @@
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
     --bg: #F5F9FF;
     --surface: #FFFFFF;
     --text: #0F172A;
-    --muted: #64748B;
     --brand: #2563EB;
     --brand-soft: #EFF6FF;
     --border: #DBEAFE;
@@ -15,285 +12,87 @@
 
 body {
     margin: 0;
-    min-height: 100vh;
-
-    background-color: var(--bg);
-    background-image: radial-gradient(
-        circle at 15% 0%,
-        rgba(191, 219, 254, 0.45),
-        transparent 32%
-    );
-    background-repeat: no-repeat;
-
-    color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
         "PingFang SC", "Microsoft YaHei", sans-serif;
     line-height: 1.6;
-}
-
-.container {
-    width: min(calc(100% - 32px), 860px);
-    margin: 0 auto;
-    padding: 56px 0 64px;
-}
-
-/* ---------- 顶部头像区 ---------- */
-
-.hero {
-    text-align: center;
-}
-
-.avatar {
-    display: block;
-    width: 104px;
-    height: 104px;
-    margin: 0 auto 20px;
-
-    border: 4px solid var(--surface);
-    border-radius: 50%;
-    background: #E2E8F0;
-
-    object-fit: cover;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-}
-
-.title {
-    margin: 0 0 20px;
-    text-align: center;
-    font-size: clamp(2.2rem, 7vw, 4rem);
-    line-height: 1.05;
-    font-weight: 800;
-    letter-spacing: -0.04em;
     color: var(--text);
+    background: var(--bg);
 }
 
-.link-button {
-    display: block;
-    width: fit-content;
-    margin: 0 auto 28px;
-    padding: 10px 18px;
-
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--brand);
-
-    text-decoration: none;
-    font-weight: 600;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
-
-    transition:
-        background-color 0.2s ease,
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+/* ========== 滚动容器：整页吸附 ========== */
+.scroll-container {
+    height: 100dvh; /* 锁定为视口高度 */
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory; /* 垂直方向强制吸附 */
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* 隐藏滚动条，更沉浸 */
 }
+.scroll-container::-webkit-scrollbar { display: none; }
 
-.link-button:hover {
-    background: var(--brand-soft);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
-}
-
-.link-button:focus-visible {
-    outline: 3px solid rgba(37, 99, 235, 0.25);
-    outline-offset: 3px;
-}
-
-.notice {
-    position: relative;
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto 32px;
-    padding: 12px 18px 12px 44px;
-
-    border: 1px solid #FDE68A;
-    border-radius: 14px;
-    background: #FFFBEB;
-    color: #92400E;
-
-    font-style: normal;
-    font-weight: 600;
-    text-align: left;
-}
-
-.notice::before {
-    content: "!";
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-
-    display: grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-
-    border-radius: 50%;
-    background: #F59E0B;
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 800;
-}
-
-/* ---------- 卡片通用 ---------- */
-
-.video-card,
-.photo-card {
-    margin: 0;
-    padding: clamp(16px, 3vw, 24px);
-
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    background: var(--surface);
-    box-shadow: var(--shadow);
-}
-
-.card-title {
+/* ========== 每一屏 ========== */
+.page {
+    min-height: 100dvh; /* 每屏至少占满视口 */
+    scroll-snap-align: start; /* 吸附到顶部 */
+    scroll-snap-stop: always; /* 一次只翻一屏，不跳过 */
     display: flex;
     align-items: center;
-    gap: 10px;
-
-    margin: 0 0 14px;
-    color: #1E293B;
-    font-size: 1.05rem;
-    font-weight: 700;
-}
-
-.card-title::before {
-    content: "";
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--brand);
-}
-
-/* ---------- 视频 ---------- */
-
-.video-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-
-    border-radius: 16px;
-    background: #0F172A;
-}
-
-.video-frame iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-/* ---------- 图片双列 ---------- */
-
-.gallery {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-    align-items: start;
-    margin-top: 24px;
-}
-
-.gallery .photo-card {
-    padding: clamp(12px, 2vw, 18px);
-    border-radius: 20px;
-}
-
-.photo-card img {
-    display: block;
-    width: 100%;
-    height: auto;
-
-    border-radius: 12px;
-    background: #E2E8F0;
-}
-
-/* ---------- 底部导航 ---------- */
-
-.site-nav {
-    display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
-
-    margin-top: 40px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
+    padding: 32px 0;
 }
 
-.nav-link {
-    padding: 10px 22px;
-
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--text);
-
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.95rem;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease,
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+/* 每一屏内部的居中容器 */
+.page-inner {
+    width: min(calc(100% - 32px), 860px);
+    margin: 0 auto;
 }
 
-.nav-link:hover {
-    background: var(--brand);
-    border-color: var(--brand);
-    color: #FFFFFF;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+/* 不同屏的背景可以微妙变化，制造“换场感” */
+#page-hero   { background: radial-gradient(circle at 15% 0%, rgba(191, 219, 254, 0.6), transparent 40%), #F5F9FF; }
+#page-video  { background: #F8FBFF; }
+#page-gallery{ background: #F5F9FF; }
+#page-nav    { background: linear-gradient(180deg, #F5F9FF 0%, #EFF6FF 100%); }
+
+/* ========== 首屏元素 ========== */
+.hero { text-align: center; }
+.avatar { /* 样式不变 */ width: 200px; height: 200px; margin: 0 auto 20px; border: 2px solid #fff; border-radius: 50%; object-fit: cover; box-shadow: 0 8px 24px rgba(15,23,42,.12); }
+.title { margin: 0 0 20px; font-size: clamp(2.2rem, 7vw, 4rem); font-weight: 800; letter-spacing: -.04em; }
+.link-button { display: block; width: fit-content; margin: 0 auto 28px; padding: 10px 18px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--brand); text-decoration: none; font-weight: 600; }
+.notice { position: relative; width: fit-content; margin: 0 auto; padding: 12px 18px 12px 44px; border: 1px solid #FDE68A; border-radius: 14px; background: #FFFBEB; color: #92400E; font-weight: 600; text-align: left; }
+.notice::before { content: "!"; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #F59E0B; color: #fff; font-size: 13px; font-weight: 800; }
+
+/* ========== 卡片通用 ========== */
+.video-card, .photo-card { margin: 0; padding: clamp(16px, 3vw, 24px); border: 1px solid var(--border); border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+.card-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 1.05rem; font-weight: 700; color: #1E293B; }
+.card-title::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+
+/* 视频 */
+.video-frame { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; border-radius: 16px; background: #0F172A; }
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* 图片双列 */
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.photo-card img { display: block; width: 100%; height: auto; border-radius: 12px; background: #E2E8F0; }
+
+/* 底部导航 */
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.nav-link { padding: 12px 26px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--text); text-decoration: none; font-weight: 600; transition: .2s; }
+.nav-link:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+/* ========== 侧边导航点 ========== */
+.page-dots {
+    position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 12px; z-index: 10;
 }
-
-.nav-link:focus-visible {
-    outline: 3px solid rgba(37, 99, 235, 0.25);
-    outline-offset: 3px;
+.dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(15, 23, 42, 0.2); display: block;
+    transition: background .2s, transform .2s;
 }
+.dot:hover { background: var(--brand); transform: scale(1.3); }
 
-/* ---------- 小屏 ---------- */
-
+/* ========== 小屏适配 ========== */
 @media (max-width: 640px) {
-    .gallery {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-}
-
-@media (max-width: 480px) {
-    .container {
-        width: min(calc(100% - 24px), 860px);
-        padding: 36px 0 48px;
-    }
-
-    .avatar {
-        width: 88px;
-        height: 88px;
-    }
-
-    .link-button {
-        font-size: 0.95rem;
-    }
-
-    .notice {
-        padding: 10px 14px 10px 40px;
-        font-size: 0.95rem;
-    }
-
-    .video-card,
-    .photo-card {
-        border-radius: 18px;
-    }
-
-    .nav-link {
-        padding: 9px 18px;
-        font-size: 0.9rem;
-    }
+    .gallery { grid-template-columns: 1fr; }
+    .page { padding: 24px 0; }
+    .page-dots { right: 12px; }
 }
